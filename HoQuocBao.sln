@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsApp", "WinFormsApp\WinFormsApp.csproj", "{D057EDC6-D60F-3007-4B84-7ECBF7087272}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyKho", "QuanLySV\QuanLyKho.csproj", "{1F75EFE1-5314-48DF-A9D2-0B5B12703FEC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D057EDC6-D60F-3007-4B84-7ECBF7087272}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D057EDC6-D60F-3007-4B84-7ECBF7087272}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D057EDC6-D60F-3007-4B84-7ECBF7087272}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D057EDC6-D60F-3007-4B84-7ECBF7087272}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F75EFE1-5314-48DF-A9D2-0B5B12703FEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F75EFE1-5314-48DF-A9D2-0B5B12703FEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F75EFE1-5314-48DF-A9D2-0B5B12703FEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F75EFE1-5314-48DF-A9D2-0B5B12703FEC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14518E58-1BF9-4D8E-85ED-4CF53B569169}
+	EndGlobalSection
+EndGlobal
