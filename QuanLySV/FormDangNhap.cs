@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace WinFormsApp
@@ -10,42 +11,54 @@ namespace WinFormsApp
             InitializeComponent();
         }
 
-        // --- CÁC HÀM CŨ (Cứ để nguyên để tránh lỗi Designer) ---
+        // --- CÁC HÀM CŨ (GIỮ NGUYÊN) ---
         private void txtTaiKhoan_TextChanged(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
+
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            // Mở form đăng ký lên
             FormDangKy f = new FormDangKy();
-            f.ShowDialog(); // ShowDialog giúp chặn không cho bấm vào form cũ khi chưa xong form mới
+            f.ShowDialog();
         }
+
         private void FormLogin_Load(object sender, EventArgs e) { }
 
-        // --- PHẦN CODE QUAN TRỌNG CẦN THÊM VÀO DƯỚI ĐÂY ---
-
-        // 1. Code cho nút Đăng Nhập
+        // ===============================
+        // NÚT ĐĂNG NHẬP
+        // ===============================
         private void btnDangNhap_Click(object sender, EventArgs e)
         {
-            // Tìm trong danh sách xem có tài khoản nào khớp Tên và Mật khẩu không
-            // Dùng hàm FirstOrDefault của LINQ
             var taiKhoanTimThay = KhoDuLieu.DanhSachTaiKhoan
-                                  .FirstOrDefault(x => x.TenDangNhap == txtTaiKhoan.Text && x.MatKhau == txtMatKhau.Text);
+                .FirstOrDefault(x =>
+                    x.TenDangNhap == txtTaiKhoan.Text &&
+                    x.MatKhau == txtMatKhau.Text);
 
             if (taiKhoanTimThay != null)
             {
+                // ⭐ QUAN TRỌNG: GÁN TÀI KHOẢN ĐĂNG NHẬP
+                KhoDuLieu.TaiKhoanDangNhap = taiKhoanTimThay;
+
                 MessageBox.Show("Đăng nhập thành công!");
+
+                this.Hide(); // Ẩn form đăng nhập
 
                 QuanLyKho frmKho = new QuanLyKho();
                 frmKho.Show();
-                this.Hide();
             }
             else
             {
-                MessageBox.Show("Sai tài khoản hoặc mật khẩu!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Sai tài khoản hoặc mật khẩu!",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
 
-        // 2. Code cho nút Thoát
+        // ===============================
+        // NÚT THOÁT
+        // ===============================
         private void btnThoat_Click(object sender, EventArgs e)
         {
             Application.Exit();
